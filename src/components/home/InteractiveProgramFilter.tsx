@@ -171,27 +171,27 @@ export function InteractiveProgramFilter() {
           </div>
         </div>
 
-        {/* Smoothly Expanding & Slowly Collapsing All-Streams Grid on Hover */}
+        {/* Smooth Floating Popover for All Course Streams (no page layout jump) */}
         <AnimatePresence>
           {isFilterHovered && (
             <motion.div
-              initial={{ opacity: 0, height: 0, y: -6 }}
-              animate={{ opacity: 1, height: "auto", y: 0 }}
-              exit={{ opacity: 0, height: 0, y: -6 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="overflow-hidden"
+              initial={{ opacity: 0, y: -8, scale: 0.985 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -6, scale: 0.985 }}
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute left-0 right-0 top-full pt-2.5 z-40"
             >
-              <div className="mt-3 bg-white border-2 border-[#14171A]/10 rounded-2xl p-4 sm:p-5 shadow-md">
-                <div className="flex items-center justify-between mb-3">
-                  <p className="text-xs font-bold text-[#14171A]">
-                    All Course Streams — pick any field to explore
+              <div className="bg-white/98 backdrop-blur-xl border-2 border-[#14171A]/12 rounded-2xl p-4 sm:p-5 shadow-[0_24px_60px_-12px_rgba(20,23,26,0.18)]">
+                <div className="flex items-center justify-between mb-3.5 pb-2.5 border-b border-[#14171A]/[0.08]">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-[#14171A]">
+                    Browse by Stream
                   </p>
                   <span className="text-[11px] font-medium text-[#555E68]">
-                    Move mouse away to close
+                    Pick any field to filter courses
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
                   {COURSE_CATEGORIES.map((cat) => {
                     const Icon = cat.icon;
                     const isSelected = selectedStream === cat.label;
@@ -202,20 +202,27 @@ export function InteractiveProgramFilter() {
                           sound.snap();
                           setSelectedStream(cat.label);
                           setSelectedDegree(cat.filterDegree);
+                          setIsFilterHovered(false);
                         }}
-                        className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-left transition-all ${
+                        className={`group/item flex items-center justify-between px-3 py-2 rounded-xl border text-left transition-all ${
                           isSelected
-                            ? "bg-[#BADFDB] border-[#14171A]/30 text-[#14171A] shadow-xs"
-                            : "bg-[#FCF9EA]/70 hover:bg-[#FCF9EA] border-[#14171A]/10 text-[#14171A]"
+                            ? "bg-[#BADFDB] border-[#14171A]/25 text-[#14171A] shadow-xs"
+                            : "bg-[#FCF9EA]/60 hover:bg-[#BADFDB]/35 border-[#14171A]/[0.08] hover:border-[#14171A]/20 text-[#14171A]"
                         }`}
                       >
-                        <span className="flex items-center gap-2.5">
-                          <span className="w-8 h-8 rounded-lg bg-[#14171A] text-[#FCF9EA] flex items-center justify-center shrink-0">
-                            <Icon className="w-4 h-4" />
+                        <span className="flex items-center gap-2 min-w-0">
+                          <span
+                            className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+                              isSelected
+                                ? "bg-[#14171A] text-[#FCF9EA]"
+                                : "bg-[#BADFDB]/50 group-hover/item:bg-[#FFA4A4]/60 text-[#14171A]"
+                            }`}
+                          >
+                            <Icon className="w-3.5 h-3.5" />
                           </span>
-                          <span className="text-xs font-bold">{cat.label}</span>
+                          <span className="text-xs font-bold truncate">{cat.label}</span>
                         </span>
-                        <ChevronRight className="w-4 h-4 text-[#555E68]" />
+                        <ChevronRight className="w-3.5 h-3.5 text-[#8A929B] group-hover/item:text-[#14171A] group-hover/item:translate-x-0.5 transition-all shrink-0" />
                       </button>
                     );
                   })}
