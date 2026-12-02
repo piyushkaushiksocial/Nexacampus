@@ -1,18 +1,29 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { 
-  Check, 
-  Plus, 
-  ChevronRight, 
-  Download, 
-  Sparkles, 
-  Building2, 
-  TrendingUp, 
-  ShieldCheck 
+import {
+  Check,
+  Plus,
+  ChevronRight,
+  Download,
+  Cog,
+  Briefcase,
+  Landmark,
+  Scale,
+  Palette,
+  Compass,
+  HeartPulse,
+  Sprout,
+  PenTool,
+  Utensils,
+  Atom,
+  PawPrint,
+  Plane,
+  Laptop,
+  Film,
 } from "lucide-react";
 import { PROGRAMS_DATA, Program } from "@/data/programs";
 import { useCompare } from "@/context/CompareContext";
@@ -20,21 +31,56 @@ import { InteractiveTiltCard } from "@/components/motion/InteractiveTiltCard";
 import { sound } from "@/lib/sound";
 import { LeadCaptureModal } from "@/components/leads/LeadCaptureModal";
 
+const COURSE_CATEGORIES = [
+  { label: "Engineering", filterDegree: "B.Tech", icon: Cog },
+  { label: "Management", filterDegree: "MBA", icon: Briefcase },
+  { label: "Commerce", filterDegree: "BBA", icon: Landmark },
+  { label: "Law", filterDegree: "All", icon: Scale },
+  { label: "Arts", filterDegree: "All", icon: Palette },
+  { label: "Architecture", filterDegree: "B.Tech", icon: Compass },
+  { label: "Dental", filterDegree: "All", icon: HeartPulse },
+  { label: "Agriculture", filterDegree: "All", icon: Sprout },
+  { label: "Design", filterDegree: "All", icon: PenTool },
+  { label: "Hotel-Management", filterDegree: "BBA", icon: Utensils },
+  { label: "Science", filterDegree: "All", icon: Atom },
+  { label: "Veterinary-Science", filterDegree: "All", icon: PawPrint },
+  { label: "Aviation", filterDegree: "All", icon: Plane },
+  { label: "Computer", filterDegree: "MCA", icon: Laptop },
+  { label: "Animation", filterDegree: "All", icon: Film },
+];
+
 export function InteractiveProgramFilter() {
   const { addToCompare, removeFromCompare, isComparing } = useCompare();
 
   const [selectedDegree, setSelectedDegree] = useState<string>("All");
   const [selectedMode, setSelectedMode] = useState<string>("All");
   const [selectedBudget, setSelectedBudget] = useState<string>("All");
+  const [selectedStream, setSelectedStream] = useState<string | null>(null);
+  const [isFilterHovered, setIsFilterHovered] = useState(false);
 
+  const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [brochureProgram, setBrochureProgram] = useState<Program | null>(null);
 
   const degreeOptions = ["All", "MBA", "MCA", "BBA", "B.Tech"];
   const modeOptions = ["All", "Campus Full-time", "Flexible Learning", "Hybrid / Blended"];
 
+  const handleMouseEnter = () => {
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
+    }
+    setIsFilterHovered(true);
+  };
+
+  const handleMouseLeave = () => {
+    closeTimeoutRef.current = setTimeout(() => {
+      setIsFilterHovered(false);
+    }, 400);
+  };
+
   const filtered = useMemo(() => {
     return PROGRAMS_DATA.filter((p) => {
-      const matchesDegree = 
+      const matchesDegree =
         selectedDegree === "All" ||
         p.name.toLowerCase().includes(selectedDegree.toLowerCase()) ||
         p.degreeLevel.toLowerCase().includes(selectedDegree.toLowerCase());
@@ -56,77 +102,138 @@ export function InteractiveProgramFilter() {
 
   return (
     <div className="w-full space-y-6">
-      
-      {/* Real Interactive Filter Controls Bar */}
-      <div className="bg-white border-2 border-[#14171A]/10 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-wrap items-center justify-between gap-4">
-        
-        {/* Degree Pills */}
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-xs font-bold text-[#555E68] mr-1.5">Degree:</span>
-          {degreeOptions.map((deg) => (
-            <button
-              key={deg}
-              onClick={() => {
+      {/* Hover-Aware Filter Bar + Auto-Collapsing 15 Course Streams Drawer */}
+      <div
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        className="relative"
+      >
+        <div className="bg-white border-2 border-[#14171A]/10 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-wrap items-center justify-between gap-4 transition-colors hover:border-[#14171A]/25">
+          {/* Degree Pills */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-xs font-bold text-[#555E68] mr-1.5">Course:</span>
+            {degreeOptions.map((deg) => (
+              <button
+                key={deg}
+                onClick={() => {
+                  sound.tick();
+                  setSelectedDegree(deg);
+                  setSelectedStream(null);
+                }}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                  selectedDegree === deg
+                    ? "bg-[#14171A] text-[#FCF9EA] shadow-xs"
+                    : "bg-[#FCF9EA] text-[#555E68] hover:text-[#14171A] hover:bg-black/5"
+                }`}
+              >
+                {deg}
+              </button>
+            ))}
+          </div>
+
+          {/* Mode Selector */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-xs font-bold text-[#555E68] mr-1.5">Study Mode:</span>
+            {modeOptions.map((m) => (
+              <button
+                key={m}
+                onClick={() => {
+                  sound.tick();
+                  setSelectedMode(m);
+                }}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                  selectedMode === m
+                    ? "bg-[#BADFDB] text-[#14171A] shadow-xs"
+                    : "bg-[#FCF9EA] text-[#555E68] hover:text-[#14171A] hover:bg-black/5"
+                }`}
+              >
+                {m}
+              </button>
+            ))}
+          </div>
+
+          {/* Budget Filter */}
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-bold text-[#555E68]">Fee:</span>
+            <select
+              value={selectedBudget}
+              onChange={(e) => {
                 sound.tick();
-                setSelectedDegree(deg);
+                setSelectedBudget(e.target.value);
               }}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
-                selectedDegree === deg
-                  ? "bg-[#14171A] text-[#FCF9EA] shadow-xs"
-                  : "bg-[#FCF9EA] text-[#555E68] hover:text-[#14171A] hover:bg-black/5"
-              }`}
+              className="bg-[#FCF9EA] border border-[#14171A]/10 rounded-xl px-2.5 py-1.5 text-xs text-[#14171A] font-bold focus:outline-none focus:ring-2 focus:ring-[#FFA4A4] cursor-pointer"
             >
-              {deg}
-            </button>
-          ))}
+              <option value="All">All Budgets</option>
+              <option value="under_1_5">Under ₹1.5 Lakhs</option>
+              <option value="1_5_to_2_5">₹1.5L – ₹2.5L</option>
+              <option value="above_2_5">Above ₹2.5 Lakhs</option>
+            </select>
+          </div>
         </div>
 
-        {/* Mode Selector */}
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-xs font-bold text-[#555E68] mr-1.5">Mode:</span>
-          {modeOptions.map((m) => (
-            <button
-              key={m}
-              onClick={() => {
-                sound.tick();
-                setSelectedMode(m);
-              }}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
-                selectedMode === m
-                  ? "bg-[#BADFDB] text-[#14171A] shadow-xs"
-                  : "bg-[#FCF9EA] text-[#555E68] hover:text-[#14171A] hover:bg-black/5"
-              }`}
+        {/* Smoothly Expanding & Slowly Collapsing All-Streams Grid on Hover */}
+        <AnimatePresence>
+          {isFilterHovered && (
+            <motion.div
+              initial={{ opacity: 0, height: 0, y: -6 }}
+              animate={{ opacity: 1, height: "auto", y: 0 }}
+              exit={{ opacity: 0, height: 0, y: -6 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden"
             >
-              {m}
-            </button>
-          ))}
-        </div>
+              <div className="mt-3 bg-white border-2 border-[#14171A]/10 rounded-2xl p-4 sm:p-5 shadow-md">
+                <div className="flex items-center justify-between mb-3">
+                  <p className="text-xs font-bold text-[#14171A]">
+                    All Course Streams — pick any field to explore
+                  </p>
+                  <span className="text-[11px] font-medium text-[#555E68]">
+                    Move mouse away to close
+                  </span>
+                </div>
 
-        {/* Budget Filter */}
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-bold text-[#555E68]">Fee:</span>
-          <select
-            value={selectedBudget}
-            onChange={(e) => {
-              sound.tick();
-              setSelectedBudget(e.target.value);
-            }}
-            className="bg-[#FCF9EA] border border-[#14171A]/10 rounded-xl px-2.5 py-1.5 text-xs text-[#14171A] font-bold focus:outline-none focus:ring-2 focus:ring-[#FFA4A4] cursor-pointer"
-          >
-            <option value="All">All Budgets</option>
-            <option value="under_1_5">Under ₹1.5 Lakhs</option>
-            <option value="1_5_to_2_5">₹1.5L – ₹2.5L</option>
-            <option value="above_2_5">Above ₹2.5 Lakhs</option>
-          </select>
-        </div>
-
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                  {COURSE_CATEGORIES.map((cat) => {
+                    const Icon = cat.icon;
+                    const isSelected = selectedStream === cat.label;
+                    return (
+                      <button
+                        key={cat.label}
+                        onClick={() => {
+                          sound.snap();
+                          setSelectedStream(cat.label);
+                          setSelectedDegree(cat.filterDegree);
+                        }}
+                        className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-left transition-all ${
+                          isSelected
+                            ? "bg-[#BADFDB] border-[#14171A]/30 text-[#14171A] shadow-xs"
+                            : "bg-[#FCF9EA]/70 hover:bg-[#FCF9EA] border-[#14171A]/10 text-[#14171A]"
+                        }`}
+                      >
+                        <span className="flex items-center gap-2.5">
+                          <span className="w-8 h-8 rounded-lg bg-[#14171A] text-[#FCF9EA] flex items-center justify-center shrink-0">
+                            <Icon className="w-4 h-4" />
+                          </span>
+                          <span className="text-xs font-bold">{cat.label}</span>
+                        </span>
+                        <ChevronRight className="w-4 h-4 text-[#555E68]" />
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* Results Count & Comparison Hint */}
-      <div className="flex items-center justify-between text-xs font-bold text-[#555E68] px-1">
-        <span>Showing {filtered.length} matching degrees</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#555E68] px-1">
+        <span>
+          Showing {filtered.length} courses
+          {selectedStream ? ` (Stream: ${selectedStream})` : ""}
+        </span>
         <span className="text-[#14171A]">
-          Select &quot;Compare&quot; on any card to evaluate 2 or 3 colleges side-by-side
+          Click &quot;Compare&quot; on any card to see 2 or 3 courses side-by-side
         </span>
       </div>
 
@@ -146,7 +253,6 @@ export function InteractiveProgramFilter() {
                 transition={{ duration: 0.25 }}
               >
                 <InteractiveTiltCard className="flex flex-col justify-between overflow-hidden h-full">
-                  {/* Card Cover Image */}
                   {prog.coverImage && (
                     <div className="relative h-44 w-full border-b border-[#14171A]/10 overflow-hidden">
                       <Image
@@ -188,7 +294,7 @@ export function InteractiveProgramFilter() {
                           {prog.accreditations.find((a) => a.includes("NAAC")) || prog.accreditations[0] || "NAAC A+"}
                         </span>
                         <span className="text-[10px] text-emerald-700 font-bold">
-                          UGC Entitled
+                          UGC Approved
                         </span>
                       </div>
 
@@ -199,18 +305,18 @@ export function InteractiveProgramFilter() {
                       </Link>
                       <p className="text-xs text-[#555E68] mb-4 font-medium">{prog.university}</p>
 
-                      {/* Stats Bento */}
+                      {/* Simple Fee & Job Box */}
                       <div className="bg-[#FCF9EA] border border-[#14171A]/10 rounded-xl p-3 mb-4 space-y-1.5 text-xs">
                         <div className="flex justify-between text-[#555E68]">
-                          <span>Total Fees:</span>
+                          <span>Total Fee:</span>
                           <span className="font-bold text-[#14171A]">₹{(prog.totalFee / 100000).toFixed(2)} Lakhs</span>
                         </div>
                         <div className="flex justify-between text-[#555E68]">
-                          <span>0% EMI:</span>
+                          <span>Monthly EMI:</span>
                           <span className="font-bold text-[#14171A]">From ₹{prog.emiStartsAt}/mo</span>
                         </div>
                         <div className="flex justify-between text-[#555E68] border-t border-[#14171A]/10 pt-1.5">
-                          <span>Avg Placement:</span>
+                          <span>Avg Starting Salary:</span>
                           <span className="font-bold text-emerald-700">{prog.avgPlacementCtc}</span>
                         </div>
                       </div>
@@ -220,7 +326,7 @@ export function InteractiveProgramFilter() {
                     <div className="space-y-2 pt-2 border-t border-[#14171A]/10">
                       <Link href={`/colleges/${prog.id}`} className="block">
                         <button className="w-full py-2.5 bg-[#14171A] text-[#FCF9EA] hover:bg-[#FFA4A4] hover:text-[#14171A] font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-sm">
-                          <span>View Syllabus & Placements</span>
+                          <span>See Subjects &amp; Jobs</span>
                           <ChevronRight className="w-3.5 h-3.5" />
                         </button>
                       </Link>
@@ -234,7 +340,7 @@ export function InteractiveProgramFilter() {
                         className="w-full py-2 bg-[#FCF9EA] hover:bg-white border border-[#14171A]/10 text-[#14171A] text-xs font-semibold rounded-xl transition-colors flex items-center justify-center gap-1.5"
                       >
                         <Download className="w-3.5 h-3.5 text-[#14171A]" />
-                        Download 2026 Prospectus
+                        Get Fee &amp; Syllabus PDF
                       </button>
                     </div>
                   </div>
@@ -250,14 +356,13 @@ export function InteractiveProgramFilter() {
         <LeadCaptureModal
           isOpen={Boolean(brochureProgram)}
           onClose={() => setBrochureProgram(null)}
-          title={`Download ${brochureProgram.name} Prospectus`}
-          subtitle={`We will send the official 2026 fee schedule, semester syllabus, and admissions checklist for ${brochureProgram.university} to your WhatsApp.`}
+          title={`Get ${brochureProgram.name} Fee Guide`}
+          subtitle="We will send the full 2026 fee list, subjects, and admission dates directly to you."
           prefilledCourse={brochureProgram.name}
           prefilledUniversity={brochureProgram.university}
           source="Interactive Program Filter"
         />
       )}
-
     </div>
   );
 }

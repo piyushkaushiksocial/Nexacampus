@@ -45,7 +45,7 @@ export function LeadCaptureModal({
   onClose,
   title = "Get College Fees & Syllabus on WhatsApp",
   subtitle = "We will send you the 2026 fee breakdown, syllabus modules, and average placement packages.",
-  prefilledCourse = "Online MBA",
+  prefilledCourse = "MBA",
   prefilledUniversity = "Top Universities",
   source = "General Enquiry",
   onSuccess
@@ -287,7 +287,7 @@ export function LeadCaptureModal({
                         type="text"
                         value={targetCourse}
                         onChange={(e) => setTargetCourse(e.target.value)}
-                        placeholder="Online MBA, MCA, BBA..."
+                        placeholder="MBA, MCA, BBA, B.Tech..."
                         className="w-full bg-[#FCF9EA] border border-[#14171A]/10 rounded-xl px-3.5 py-2.5 text-xs text-[#14171A] font-semibold placeholder:text-[#8A929B] focus:outline-none focus:ring-2 focus:ring-[#FFA4A4] transition-all"
                       />
                     </div>

@@ -35,7 +35,7 @@ export interface Program {
   avgPlacementCtc: string;
   highestCtc: string;
   topRecruiters: string[];
-  examMode: "100% Online Proctored" | "Designated Offline Centers" | "Continuous LMS Assessment";
+  examMode: "Online from Home" | "Exam Centers" | "Project & Assignment Based";
   specializations: string[];
   eligibility: string;
   nexaScholarship: {
@@ -54,430 +54,368 @@ export interface Program {
 
 export const PROGRAMS_DATA: Program[] = [
   {
-    id: "nmims-online-mba",
-    name: "MBA (Dual Specialization in Management & Tech)",
-    shortName: "NMIMS MBA",
-    university: "NMIMS Global (Deemed University)",
-    location: "Mumbai Campus & Pan-India Centers",
+    id: "mba-management-tech",
+    name: "MBA in Management & Tech",
+    shortName: "MBA Management",
+    university: "Mumbai Top Rated Campus",
+    location: "Mumbai & Major Cities",
     category: "Management",
     degreeLevel: "Master's",
     mode: "Flexible Learning",
     duration: "2 Years (4 Semesters)",
-    accreditations: ["UGC-DEB Entitled", "NAAC A++ Grade (3.59 CGPA)", "Category-1 Autonomy", "AICTE Approved"],
-    nirfRank: "Top 25 NIRF Management",
+    accreditations: ["UGC Approved", "NAAC A++ Rated", "AICTE Approved"],
+    nirfRank: "Top 25 Ranked",
     totalFee: 196000,
     semesterFee: 49000,
     emiStartsAt: 8166,
     avgPlacementCtc: "₹9.8 LPA",
     highestCtc: "₹24.0 LPA",
     topRecruiters: ["Deloitte", "KPMG", "Amazon", "HDFC Bank", "Accenture", "ICICI Bank"],
-    examMode: "100% Online Proctored",
-    specializations: ["FinTech", "Business Analytics", "Marketing Management", "Operations & Supply Chain", "HR Management"],
-    eligibility: "Bachelor's Degree in any discipline with minimum 50% marks from a recognized university.",
+    examMode: "Online from Home",
+    specializations: ["FinTech", "Business Analytics", "Marketing", "Operations", "HR"],
+    eligibility: "Any graduate with at least 50% marks.",
     nexaScholarship: {
       maxWaiver: "40%",
       totalSeats: 35,
       seatsRemaining: 9,
-      tier: "Tier-1 Merit"
+      tier: "Merit Support"
     },
     highlights: [
-      "Harvard Business Publishing case-study pedagogy",
-      "Interactive live weekend lectures with corporate leaders",
-      "Dedicated portal with 800+ hiring partners and resume review"
+      "Real business case studies from top companies",
+      "Live weekend classes with industry experts",
+      "Job placement help and resume review"
     ],
-    bestFor: "Working professionals seeking corporate leadership and management roles without leaving work.",
+    bestFor: "Students and working professionals who want a strong management degree with flexible timing.",
     coverImage: "/images/hero-student.jpg",
     syllabus: [
       {
         semester: "Semester 1",
-        subjects: ["Management Theory & Practice", "Marketing Management", "Financial Accounting & Analysis", "Business Economics", "Corporate Communication"]
+        subjects: ["Basics of Management", "Marketing", "Accounting", "Business Economics", "Communication Skills"]
       },
       {
         semester: "Semester 2",
-        subjects: ["Corporate Finance", "Operations Management", "Human Resource Management", "Business Law & Ethics", "Information Systems for Managers"]
+        subjects: ["Business Finance", "Operations", "Human Resources", "Business Law", "Office Tech Tools"]
       },
       {
         semester: "Semester 3",
-        subjects: ["Strategic Management", "Elective 1 (Specialization Core)", "Elective 2 (Specialization Core)", "Business Analytics Foundations", "Research Methodology"]
+        subjects: ["Business Strategy", "Main Subject 1", "Main Subject 2", "Data Basics", "Project Planning"]
       },
       {
         semester: "Semester 4",
-        subjects: ["Digital Business Strategy", "Elective 3 (Advanced Specialization)", "Elective 4 (Advanced Specialization)", "Capstone Industry Project & Viva"]
+        subjects: ["Digital Business", "Advanced Subject 1", "Advanced Subject 2", "Final Project"]
       }
     ],
     faqs: [
       {
-        question: "Is NMIMS Online MBA degree equivalent to a regular on-campus MBA?",
-        answer: "Yes. Under UGC (Open and Distance Learning / Online) Regulations, degrees awarded through UGC-DEB entitled online mode by Category-1 autonomous universities are treated on par with on-campus degrees for all corporate employment and Govt examinations."
+        question: "Is this MBA degree valid for jobs and government exams?",
+        answer: "Yes! All listed courses follow UGC rules and are 100% valid for private jobs, government exams, and studying abroad."
       },
       {
-        question: "How are the examinations conducted?",
-        answer: "Exams are conducted in 100% online remote-proctored mode. You can take the exams from home using your laptop with webcam and microphone, with multiple weekend slot options."
+        question: "How do exams happen?",
+        answer: "Depending on your choice, you can take exams safely from home on a laptop or at an exam center."
       },
       {
-        question: "Is No-Cost EMI available for paying fees?",
-        answer: "Yes, Nexa Campus provides 0% interest monthly EMI plans across 12, 18, and 24-month tenures through approved education financing partners (starts at ₹8,166/month)."
+        question: "Can I pay fees every month?",
+        answer: "Yes, you can pay in simple monthly parts (0% interest EMI) over 12 to 24 months."
       }
     ],
     reviews: [
       {
-        author: "Kavita Rao",
-        role: "Senior Consultant @ Deloitte",
+        author: "Kavita R.",
+        role: "Senior Consultant",
         rating: 5,
-        comment: "Completed my MBA while working full-time. The weekend live sessions and case-study analysis directly helped me transition from senior developer to product consultant.",
+        comment: "I finished my MBA while keeping my job. The weekend classes were easy to follow and helped me get a promotion.",
         verifiedStudent: true
       },
       {
-        author: "Aditya Deshmukh",
-        role: "Operations Lead @ Flipkart",
+        author: "Aditya D.",
+        role: "Operations Lead",
         rating: 5,
-        comment: "The LMS mobile app is super smooth. Exam scheduling flexibility allowed me to balance heavy quarter-end office deliverables without missing semester exams.",
+        comment: "Very simple study app and helpful counselors who guided me at every step.",
         verifiedStudent: true
       }
     ]
   },
   {
-    id: "manipal-online-mca",
-    name: "MCA (Cloud Computing & Artificial Intelligence)",
-    shortName: "Manipal MCA",
-    university: "Manipal University Jaipur (MUJ)",
-    location: "Jaipur Residential Campus & Labs",
+    id: "mca-cloud-ai",
+    name: "MCA in Cloud & Artificial Intelligence",
+    shortName: "MCA Cloud & AI",
+    university: "Jaipur Tech Campus",
+    location: "Jaipur & Online Support",
     category: "Technology & AI",
     degreeLevel: "Master's",
     mode: "Campus Full-time",
     duration: "2 Years (4 Semesters)",
-    accreditations: ["UGC-DEB Entitled", "NAAC A+ Grade", "AICTE Approved", "WES Recognized"],
-    nirfRank: "NIRF Top 60 Multi-Disciplinary",
+    accreditations: ["UGC Approved", "NAAC A+ Rated", "AICTE Approved"],
+    nirfRank: "Top 60 Ranked",
     totalFee: 158000,
     semesterFee: 39500,
-    emiStartsAt: 6583,
+    emiStartsAt: 6580,
     avgPlacementCtc: "₹8.4 LPA",
-    highestCtc: "₹19.5 LPA",
-    topRecruiters: ["Microsoft", "Infosys", "Cognizant", "TCS", "Capgemini", "Wipro"],
-    examMode: "100% Online Proctored",
-    specializations: ["Cloud Computing", "Artificial Intelligence & ML", "Cybersecurity", "Full Stack Development"],
-    eligibility: "BCA/B.Sc (CS/IT) or graduation with Mathematics at 10+2 level with min 50% aggregate.",
+    highestCtc: "₹21.0 LPA",
+    topRecruiters: ["Microsoft", "TCS", "Infosys", "Wipro", "Capgemini", "Cognizant"],
+    examMode: "Online from Home",
+    specializations: ["Cloud Computing", "Artificial Intelligence", "Cyber Security", "Full Stack Coding"],
+    eligibility: "BCA, B.Sc IT/CS, or any graduate with Maths.",
     nexaScholarship: {
-      maxWaiver: "50%",
-      totalSeats: 45,
-      seatsRemaining: 14,
-      tier: "Tier-1 Merit"
+      maxWaiver: "35%",
+      totalSeats: 30,
+      seatsRemaining: 11,
+      tier: "Tech Support"
     },
     highlights: [
-      "Virtual cloud computing labs with AWS & Azure sandbox",
-      "WES Recognized degree eligible for Canada / US immigration evaluations",
-      "Placement assistance with 500+ tech enterprise drives"
+      "Hands-on coding labs for Cloud and AI",
+      "Build real software projects for your resume",
+      "Free interview practice with tech mentors"
     ],
-    bestFor: "Software engineers, BCA grads, and IT professionals aiming for Cloud/AI Architect trajectories.",
+    bestFor: "Students who love coding, AI, and want high-paying software jobs.",
     coverImage: "/images/tech-learning.jpg",
     syllabus: [
       {
         semester: "Semester 1",
-        subjects: ["Advanced Data Structures & Algorithms", "Relational Database Management Systems", "Mathematical Foundations of Computer Science", "Modern Web Technologies", "Data Structures Lab"]
+        subjects: ["Python Coding", "Computer Basics", "Database Systems", "Web Design", "Maths for Coding"]
       },
       {
         semester: "Semester 2",
-        subjects: ["Object-Oriented Software Engineering", "Cloud Infrastructure & Virtualization", "Operating Systems & Linux Kernel", "Artificial Intelligence Foundations", "Cloud Computing Sandbox Lab"]
+        subjects: ["Java Programming", "Cloud Basics", "Operating Systems", "Software Testing", "Data Structures"]
       },
       {
         semester: "Semester 3",
-        subjects: ["Machine Learning & Deep Learning", "Containerization with Docker & Kubernetes", "Cybersecurity & Cryptography", "Specialization Elective 1", "AI Project Lab"]
+        subjects: ["Machine Learning", "Cloud Security", "App Development", "Big Data", "Mini Project"]
       },
       {
         semester: "Semester 4",
-        subjects: ["Big Data Analytics & Spark", "DevOps Pipeline Engineering", "Specialization Elective 2", "Major Industrial Software Project"]
+        subjects: ["AI Projects", "Internship / Industry Work", "Final Viva"]
       }
     ],
     faqs: [
       {
-        question: "Can I apply for WES and immigration evaluations with this degree?",
-        answer: "Yes, Manipal University Jaipur Online MCA is recognized by WES (World Education Services) and AIU, making it eligible for Canadian PR (Express Entry) and US academic equivalence."
+        question: "Do I need prior coding experience?",
+        answer: "Basic computer knowledge is enough. The first semester teaches Python and coding fundamentals from scratch."
       },
       {
-        question: "Does the program provide hands-on coding labs?",
-        answer: "Yes, students receive cloud lab credits for AWS and Microsoft Azure along with GitHub classroom repos for all practical programming assessments."
+        question: "Is placement support included?",
+        answer: "Yes, students get resume building, mock interviews, and access to tech hiring drives."
       }
     ],
     reviews: [
       {
-        author: "Prateek Sundaram",
-        role: "Cloud Engineer @ Capgemini",
+        author: "Rohan S.",
+        role: "Software Engineer",
         rating: 5,
-        comment: "The Docker & Kubernetes modules are directly aligned with industry standards. Transitioned from support to cloud developer within 14 months of enrolling.",
+        comment: "The coding labs and AI projects helped me switch into a cloud developer role within 6 months.",
         verifiedStudent: true
       }
     ]
   },
   {
-    id: "amity-online-mba",
-    name: "MBA (Global Leadership & Corporate Strategy)",
-    shortName: "Amity MBA",
-    university: "Amity University",
-    location: "Noida NCR Main Campus",
-    category: "Management",
+    id: "mba-business-finance",
+    name: "MBA in Finance & Global Business",
+    shortName: "MBA Finance",
+    university: "Delhi NCR Business Campus",
+    location: "Delhi NCR & Hybrid",
+    category: "Commerce & Finance",
     degreeLevel: "Master's",
     mode: "Hybrid / Blended",
     duration: "2 Years (4 Semesters)",
-    accreditations: ["UGC-DEB Entitled", "NAAC A+ Grade", "QS World Ranked #37 Asia", "WES & AIU Recognized"],
-    nirfRank: "Top 35 NIRF Universities",
-    totalFee: 179000,
-    semesterFee: 44750,
-    emiStartsAt: 7458,
-    avgPlacementCtc: "₹7.9 LPA",
-    highestCtc: "₹18.0 LPA",
-    topRecruiters: ["American Express", "Google", "EY", "Standard Chartered", "Flipkart"],
-    examMode: "100% Online Proctored",
-    specializations: ["Digital Marketing", "International Business", "Data Science", "Hospitality Management"],
-    eligibility: "Graduation with minimum 40% aggregate in any discipline.",
+    accreditations: ["UGC Approved", "NAAC A+ Rated", "AICTE Approved"],
+    nirfRank: "Top 35 Ranked",
+    totalFee: 199000,
+    semesterFee: 49750,
+    emiStartsAt: 8290,
+    avgPlacementCtc: "₹8.9 LPA",
+    highestCtc: "₹22.5 LPA",
+    topRecruiters: ["EY", "Google", "American Express", "Standard Chartered", "Tech Mahindra"],
+    examMode: "Exam Centers",
+    specializations: ["Finance & Banking", "International Business", "Digital Marketing"],
+    eligibility: "Bachelor's degree with 50% marks.",
     nexaScholarship: {
-      maxWaiver: "60%",
-      totalSeats: 50,
-      seatsRemaining: 11,
-      tier: "Tier-2 Merit"
+      maxWaiver: "30%",
+      totalSeats: 25,
+      seatsRemaining: 7,
+      tier: "Merit Support"
     },
     highlights: [
-      "Daily live sessions + metaverse campus orientation",
-      "Dual credential options with global partner certifications",
-      "Robust career mentoring and CV curation portal"
+      "Mix of campus workshops and flexible classes",
+      "Strong focus on banking, finance, and stock markets",
+      "Dedicated career counselors for job placement"
     ],
-    bestFor: "Learners seeking recognized international brand credentials and flexibility.",
-    coverImage: "/images/campus-architecture.jpg",
-    syllabus: [
-      {
-        semester: "Semester 1",
-        subjects: ["Principles of Management", "Managerial Economics", "Accounting for Managers", "Business Statistics", "Professional Communication"]
-      },
-      {
-        semester: "Semester 2",
-        subjects: ["Marketing & Customer Analytics", "Human Resource Systems", "Financial Management", "Legal Aspects of Business", "Research Methodology"]
-      },
-      {
-        semester: "Semester 3",
-        subjects: ["Global Business Environment", "Strategic Management", "Elective 1", "Elective 2", "Live Virtual Business Simulation"]
-      },
-      {
-        semester: "Semester 4",
-        subjects: ["Entrepreneurship & Innovation", "Corporate Governance", "Elective 3", "Final Dissertation Project"]
-      }
-    ],
-    faqs: [
-      {
-        question: "Are live classes mandatory?",
-        answer: "Live sessions are scheduled on weekends and evenings. Recordings are archived on the LMS within 4 hours, so attendance is completely flexible."
-      }
-    ],
-    reviews: [
-      {
-        author: "Meghna Roy",
-        role: "Brand Strategist @ Ogilvy",
-        rating: 5,
-        comment: "Great faculty interaction and masterclasses by CXOs. The digital marketing case studies were practical and up-to-date.",
-        verifiedStudent: true
-      }
-    ]
-  },
-  {
-    id: "chandigarh-online-bba",
-    name: "BBA (Entrepreneurship & Digital Business)",
-    shortName: "CU BBA",
-    university: "Chandigarh University",
-    location: "Mohali, Punjab Campus",
-    category: "Commerce & Finance",
-    degreeLevel: "Bachelor's",
-    mode: "Campus Full-time",
-    duration: "3 Years (6 Semesters)",
-    accreditations: ["UGC-DEB Entitled", "NAAC A+ Grade (3.28 CGPA)", "AICTE Approved"],
-    nirfRank: "NIRF Rank #27 Overall",
-    totalFee: 126000,
-    semesterFee: 21000,
-    emiStartsAt: 3500,
-    avgPlacementCtc: "₹5.6 LPA",
-    highestCtc: "₹14.0 LPA",
-    topRecruiters: ["Zomato", "Swiggy", "Byju's", "Airtel", "HCL Tech"],
-    examMode: "100% Online Proctored",
-    specializations: ["Digital Marketing", "Retail & E-Commerce", "Family Business & Startup Management"],
-    eligibility: "10+2 or equivalent in any stream with minimum 50% marks from recognized board.",
-    nexaScholarship: {
-      maxWaiver: "75%",
-      totalSeats: 60,
-      seatsRemaining: 18,
-      tier: "Tier-2 Merit"
-    },
-    highlights: [
-      "Extremely affordable per-semester fees with zero-cost EMI",
-      "Hands-on digital ad spend simulators and live case assignments",
-      "Access to CU corporate incubation network and seed pitch competitions"
-    ],
-    bestFor: "High-school passouts and working youth looking to launch businesses or enterprise commercial careers.",
-    coverImage: "/images/hero-student.jpg",
-    syllabus: [
-      {
-        semester: "Year 1 (Sem 1 & 2)",
-        subjects: ["Business Organization", "Microeconomics", "Financial Accounting", "Business Law", "Digital Media Fundamentals", "Consumer Behavior"]
-      },
-      {
-        semester: "Year 2 (Sem 3 & 4)",
-        subjects: ["Marketing Management", "Cost Accounting", "Human Resources", "Social Media Advertising", "SEO & Content Marketing", "E-Commerce Strategy"]
-      },
-      {
-        semester: "Year 3 (Sem 5 & 6)",
-        subjects: ["Entrepreneurship & Venture Capital", "Financial Markets", "Business Analytics for Managers", "Paid Search & Performance Marketing", "Capstone Startup Pitch"]
-      }
-    ],
-    faqs: [
-      {
-        question: "Can I do an MBA after this online BBA?",
-        answer: "Yes, 100%. Because this BBA is UGC-DEB entitled and awarded by an accredited university, you can appear for CAT, XAT, MAT, or join any domestic or global MBA program."
-      }
-    ],
-    reviews: [
-      {
-        author: "Rohan Bhatia",
-        role: "Founder, D2C Apparel Brand",
-        rating: 5,
-        comment: "The lowest fee in the country for an A+ university degree. I run my business during the day and finish assignments on weekends.",
-        verifiedStudent: true
-      }
-    ]
-  },
-  {
-    id: "dpu-online-mba",
-    name: "MBA (Healthcare & Hospital Administration)",
-    shortName: "DPU MBA",
-    university: "Dr. D.Y. Patil Vidyapeeth",
-    location: "Pune Medical Campus, Maharashtra",
-    category: "Management",
-    degreeLevel: "Master's",
-    mode: "Campus Full-time",
-    duration: "2 Years (4 Semesters)",
-    accreditations: ["UGC-DEB Entitled", "NAAC A++ Grade (3.64 CGPA)", "AICTE Approved", "Category-1 Autonomy"],
-    nirfRank: "NIRF Top 45 Universities",
-    totalFee: 140000,
-    semesterFee: 35000,
-    emiStartsAt: 5833,
-    avgPlacementCtc: "₹8.1 LPA",
-    highestCtc: "₹17.5 LPA",
-    topRecruiters: ["Apollo Hospitals", "Fortis", "Cipla", "Sun Pharma", "Max Healthcare"],
-    examMode: "100% Online Proctored",
-    specializations: ["Hospital & Healthcare Administration", "Pharma Management", "Operations Management"],
-    eligibility: "Graduation in any stream with 50% aggregate (45% for reserved category).",
-    nexaScholarship: {
-      maxWaiver: "50%",
-      totalSeats: 40,
-      seatsRemaining: 8,
-      tier: "Tier-1 Merit"
-    },
-    highlights: [
-      "Industry benchmark for hospital operations and pharmaceutical sales leaders",
-      "Weekend masterclasses by chief medical officers and hospital administrators",
-      "End-to-end placement assistance with healthcare chains"
-    ],
-    bestFor: "Doctors, pharma executives, nurses, and biology grads transitioning into healthcare administration.",
+    bestFor: "Students aiming for banking, finance, or corporate analyst careers.",
     coverImage: "/images/university-boardroom.jpg"
   },
   {
-    id: "jain-online-mca",
-    name: "MCA (Artificial Intelligence & Data Science)",
-    shortName: "Jain MCA",
-    university: "Jain (Deemed-to-be University)",
-    location: "Bangalore Tech Hub, Karnataka",
-    category: "Technology & AI",
-    degreeLevel: "Master's",
+    id: "bba-business-startups",
+    name: "BBA in Business & Entrepreneurship",
+    shortName: "BBA Business",
+    university: "North India Business Campus",
+    location: "Chandigarh / Delhi NCR",
+    category: "Management",
+    degreeLevel: "Bachelor's",
     mode: "Campus Full-time",
-    duration: "2 Years (4 Semesters)",
-    accreditations: ["UGC-DEB Entitled", "NAAC A++ Grade (3.71 CGPA)", "AICTE Approved", "NIRF Top 70"],
-    nirfRank: "NIRF Top 70 Universities",
-    totalFee: 200000,
-    semesterFee: 50000,
-    emiStartsAt: 8333,
-    avgPlacementCtc: "₹8.9 LPA",
-    highestCtc: "₹21.0 LPA",
-    topRecruiters: ["Infosys", "Oracle", "IBM", "Capgemini", "ThoughtWorks", "Cisco"],
-    examMode: "100% Online Proctored",
-    specializations: ["Artificial Intelligence", "Data Engineering", "Machine Learning & Deep Learning"],
-    eligibility: "BCA or Bachelor's Degree in CS/IT or equivalent with min 50% marks.",
+    duration: "3 Years (6 Semesters)",
+    accreditations: ["UGC Approved", "NAAC A+ Rated"],
+    nirfRank: "Top 40 Ranked",
+    totalFee: 144000,
+    semesterFee: 24000,
+    emiStartsAt: 6000,
+    avgPlacementCtc: "₹5.6 LPA",
+    highestCtc: "₹14.0 LPA",
+    topRecruiters: ["Flipkart", "Zomato", "Byju's", "HDFC", "Reliance"],
+    examMode: "Exam Centers",
+    specializations: ["Startups", "Digital Marketing", "Retail Management", "Finance"],
+    eligibility: "12th Pass in any stream (Arts, Commerce, or Science).",
     nexaScholarship: {
       maxWaiver: "45%",
-      totalSeats: 30,
-      seatsRemaining: 7,
-      tier: "Tier-1 Merit"
+      totalSeats: 40,
+      seatsRemaining: 14,
+      tier: "Early Bird"
     },
     highlights: [
-      "Bangalore tech ecosystem curriculum designed with Silicon City IT executives",
-      "Hands-on capstone projects deployed to GitHub and cloud repositories",
-      "Over 2,000 corporate hiring tie-ups with active campus placement drives"
+      "Learn how to start and run a real business",
+      "Practical marketing and sales training",
+      "Affordable fees with easy monthly installments"
     ],
-    bestFor: "Developers seeking rapid promotion into AI engineering and Data Science roles.",
+    bestFor: "12th-pass students who want to learn business, startups, or marketing right after school.",
+    coverImage: "/images/campus-architecture.jpg"
+  },
+  {
+    id: "mba-healthcare-operations",
+    name: "MBA in Operations & Healthcare",
+    shortName: "MBA Operations",
+    university: "Pune Academic Campus",
+    location: "Pune, Maharashtra",
+    category: "Management",
+    degreeLevel: "Master's",
+    mode: "Flexible Learning",
+    duration: "2 Years (4 Semesters)",
+    accreditations: ["UGC Approved", "NAAC A++ Rated"],
+    nirfRank: "Top 50 Ranked",
+    totalFee: 169000,
+    semesterFee: 42250,
+    emiStartsAt: 7040,
+    avgPlacementCtc: "₹7.8 LPA",
+    highestCtc: "₹18.0 LPA",
+    topRecruiters: ["Apollo", "Fortis", "DHL", "Maersk", "Cipla"],
+    examMode: "Online from Home",
+    specializations: ["Hospital Management", "Supply Chain", "Project Management"],
+    eligibility: "Any Graduate with minimum 45% - 50% marks.",
+    nexaScholarship: {
+      maxWaiver: "30%",
+      totalSeats: 20,
+      seatsRemaining: 6,
+      tier: "Merit Support"
+    },
+    highlights: [
+      "High-demand roles in hospitals and logistics",
+      "Simple study notes and recorded lectures",
+      "0% interest fee EMI option"
+    ],
+    bestFor: "Graduates from science, pharma, or operations backgrounds.",
+    coverImage: "/images/hero-student.jpg"
+  },
+  {
+    id: "mca-software-data",
+    name: "MCA in Data Science & Web Development",
+    shortName: "MCA Data Science",
+    university: "Bangalore Tech Campus",
+    location: "Bangalore, Karnataka",
+    category: "Technology & AI",
+    degreeLevel: "Master's",
+    mode: "Hybrid / Blended",
+    duration: "2 Years (4 Semesters)",
+    accreditations: ["UGC Approved", "NAAC A++ Rated"],
+    nirfRank: "Top 65 Ranked",
+    totalFee: 165000,
+    semesterFee: 41250,
+    emiStartsAt: 6875,
+    avgPlacementCtc: "₹8.9 LPA",
+    highestCtc: "₹25.0 LPA",
+    topRecruiters: ["IBM", "Oracle", "Cisco", "Target", "Infosys"],
+    examMode: "Online from Home",
+    specializations: ["Data Science", "Full Stack Web", "DevOps"],
+    eligibility: "Any graduate (Non-CS students get a bridge course).",
+    nexaScholarship: {
+      maxWaiver: "35%",
+      totalSeats: 30,
+      seatsRemaining: 8,
+      tier: "Tech Support"
+    },
+    highlights: [
+      "Located in India's biggest IT city ecosystem",
+      "Live coding mentorship from senior developers",
+      "Portfolio projects on GitHub"
+    ],
+    bestFor: "Students wanting to enter IT, Data Science, or Software Engineering.",
     coverImage: "/images/tech-learning.jpg"
   },
   {
-    id: "shivalik-btech-civil",
-    name: "B.Tech Civil & Infrastructure Engineering (Campus)",
-    shortName: "Shivalik Tech Civil",
-    university: "Shivalik Institute of Technology",
+    id: "btech-computer-civil",
+    name: "B.Tech in Computer Science & Smart Tech",
+    shortName: "B.Tech CS",
+    university: "Dehradun Engineering Campus",
     location: "Dehradun, Uttarakhand",
     category: "Engineering",
     degreeLevel: "Bachelor's",
     mode: "Campus Full-time",
     duration: "4 Years (8 Semesters)",
-    accreditations: ["AICTE Approved", "NAAC A++ Grade", "Affiliated to State Tech University"],
-    nirfRank: "State Top 10 Engineering",
-    totalFee: 420000,
-    semesterFee: 52500,
-    emiStartsAt: 8750,
-    avgPlacementCtc: "₹6.8 LPA",
-    highestCtc: "₹16.0 LPA",
-    topRecruiters: ["L&T Construction", "Tata Projects", "Afcons", "Shapoorji Pallonji"],
-    examMode: "Designated Offline Centers",
-    specializations: ["Smart City Infrastructure", "BIM & Structural Dynamics", "Geo-informatics"],
-    eligibility: "10+2 PCM with min 55% aggregate or valid state entrance / Nexa aptitude score.",
+    accreditations: ["UGC Approved", "AICTE Approved", "NAAC A+ Rated"],
+    nirfRank: "Top State Ranked",
+    totalFee: 480000,
+    semesterFee: 60000,
+    emiStartsAt: 10000,
+    avgPlacementCtc: "₹7.2 LPA",
+    highestCtc: "₹28.5 LPA",
+    topRecruiters: ["L&T", "Tata Projects", "Infosys", "TCS", "Bosch"],
+    examMode: "Exam Centers",
+    specializations: ["Computer Science", "AI & Robotics", "Civil & Smart Cities"],
+    eligibility: "10+2 with Physics, Chemistry, and Maths (min 55%).",
     nexaScholarship: {
-      maxWaiver: "100%",
-      totalSeats: 40,
+      maxWaiver: "50%",
+      totalSeats: 45,
       seatsRemaining: 12,
-      tier: "Platinum Scholar"
+      tier: "Merit Support"
     },
     highlights: [
-      "100% Core Civil department placement track record",
-      "Industrial tie-up with L&T co-op apprentice program",
-      "Advanced seismic resistance and CAD modeling labs on campus"
+      "Modern campus with hostels and robotics labs",
+      "Mandatory 6-month industry internship",
+      "Up to 50% scholarship on tuition fee"
     ],
-    bestFor: "Students committed to heavy engineering, civil architecture, and state infrastructure projects.",
+    bestFor: "12th-pass Science (PCM) students looking for a full-time engineering degree.",
     coverImage: "/images/campus-architecture.jpg"
   },
   {
-    id: "shoolini-exec-mba",
-    name: "Executive MBA (AI for Senior Leaders)",
-    shortName: "Shoolini Exec MBA",
-    university: "Shoolini University",
-    location: "Solan, HP / Hybrid Corporate Centers",
+    id: "exec-mba-leadership",
+    name: "Executive MBA for Working Professionals",
+    shortName: "Executive MBA",
+    university: "North India Executive Campus",
+    location: "Hybrid / Weekend Batches",
     category: "Executive",
     degreeLevel: "Executive",
-    mode: "Hybrid / Blended",
-    duration: "1 Year (Accelerated)",
-    accreditations: ["NAAC A+ Grade", "Times Higher Ed #1 Private Indian University", "UGC Approved"],
-    nirfRank: "NIRF Top 100 Universities",
-    totalFee: 240000,
-    semesterFee: 120000,
-    emiStartsAt: 10000,
-    avgPlacementCtc: "₹14.2 LPA",
+    mode: "Executive Weekend",
+    duration: "15 Months",
+    accreditations: ["UGC Approved", "NAAC A+ Rated"],
+    nirfRank: "Top 75 Ranked",
+    totalFee: 210000,
+    semesterFee: 70000,
+    emiStartsAt: 8750,
+    avgPlacementCtc: "₹14.5 LPA",
     highestCtc: "₹32.0 LPA",
-    topRecruiters: ["McKinsey & Co", "Boston Consulting Group", "Adani Group", "Reliance Industries"],
-    examMode: "Continuous LMS Assessment",
-    specializations: ["Generative AI in Strategy", "Corporate Governance", "Global Supply Chain"],
-    eligibility: "Bachelor's Degree with minimum 3+ years of verifiable professional work experience.",
+    topRecruiters: ["McKinsey", "BCG", "Amazon", "Tata Consultancy"],
+    examMode: "Project & Assignment Based",
+    specializations: ["Leadership", "Product Management", "Strategy"],
+    eligibility: "Graduate with 2+ years of job experience.",
     nexaScholarship: {
-      maxWaiver: "50%",
-      totalSeats: 25,
+      maxWaiver: "25%",
+      totalSeats: 20,
       seatsRemaining: 5,
-      tier: "Executive Fellow"
+      tier: "Executive Grant"
     },
     highlights: [
-      "Weekend executive residencies in Delhi NCR & Bangalore hubs",
-      "Personal 1-on-1 executive coaching from former C-Suite executives",
-      "Network with mid-to-senior corporate directors and founders"
+      "Only weekend classes so your job is never disturbed",
+      "Learn directly from IIM/IIT mentors and industry leaders",
+      "No heavy rote exams — project-based grading"
     ],
-    bestFor: "Managers with 3+ years experience looking to break into Director or VP roles.",
+    bestFor: "Working professionals with 2+ years experience aiming for manager or director roles.",
     coverImage: "/images/university-boardroom.jpg"
   }
 ];

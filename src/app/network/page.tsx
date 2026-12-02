@@ -108,7 +108,7 @@ export default function AccreditedCampusesPage() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search campus by name (NMIMS, Manipal), city (Mumbai, Bangalore, Jaipur), or degree..."
+                placeholder="Search campus by city (Mumbai, Bangalore, Jaipur, Delhi) or course..."
                 className="w-full bg-[#FCF9EA] border border-[#14171A]/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-[#14171A] font-semibold placeholder:text-[#8A929B] focus:outline-none focus:ring-2 focus:ring-[#BADFDB] transition-all"
               />
               {searchQuery && (

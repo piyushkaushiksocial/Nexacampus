@@ -4,10 +4,12 @@ import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
 import { CompareProvider } from "@/context/CompareContext";
 import { AudienceProvider } from "@/context/AudienceContext";
 import { NexaChatbot } from "@/components/chat/NexaChatbot";
+import { TimedContactPopup } from "@/components/leads/TimedContactPopup";
 
 export const metadata: Metadata = {
-  title: "Nexa Campus | Higher Education & University Admissions Platform",
-  description: "Explore UGC-entitled Degrees and Accredited University Campuses. Compare institutions, calculate true ROI, and unlock verified institutional scholarship quotas.",
+  title: "Nex Campus | Find the Right College & Course",
+  description:
+    "Explore UGC-approved degrees, compare fees and monthly EMIs, and talk to our counselors for free.",
 };
 
 export default function RootLayout({
@@ -23,6 +25,7 @@ export default function RootLayout({
             <SmoothScrollProvider>
               {children}
               <NexaChatbot />
+              <TimedContactPopup />
             </SmoothScrollProvider>
           </CompareProvider>
         </AudienceProvider>

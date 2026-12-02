@@ -39,7 +39,7 @@ export function NexaChatbot() {
     {
       id: "1",
       sender: "bot",
-      text: "Hi! 👋 Welcome to Nexa Campus. I can help you find approved college degrees, compare semester fees, and check scholarship grants. Which course are you exploring?",
+      text: "Hi! 👋 Welcome to Nex Campus. I can help you find approved courses, compare fees, and connect with our counselors. Which course are you looking for?",
       options: ["MBA & Management", "MCA / Tech & AI", "BBA / Commerce", "B.Tech Engineering", "Executive 1-Year MBA"]
     }
   ]);
@@ -132,7 +132,7 @@ export function NexaChatbot() {
       fullName: leadName.trim(),
       phone: cleanPhone,
       targetCourse: selectedCourse,
-      source: `Nexa Campus Chatbot - ${selectedMode} (${selectedBudget})`,
+      source: `Nex Campus Chatbot - ${selectedMode} (${selectedBudget})`,
     });
 
     setIsSubmitting(false);
@@ -146,7 +146,7 @@ export function NexaChatbot() {
       {
         id: (Date.now() + 1).toString(),
         sender: "bot",
-        text: `Application Registered! Reference ID: ${result.leadId || "NEXA-CONFIRMED"}. Your personalized prospectus and verified institutional fee waiver for ${selectedCourse || "your program"} have been securely dispatched to WhatsApp (+91 ${cleanPhone}). Exactly 1 dedicated academic counselor will assist you.`,
+        text: `Thank you! Reference ID: ${result.leadId || "NEX-CONFIRMED"}. We have shared your details for ${selectedCourse || "your course"} with our counselors (+91 ${cleanPhone}). One friendly counselor will help you soon.`,
         isCompleted: true
       }
     ]);
@@ -177,7 +177,7 @@ export function NexaChatbot() {
               <div className="w-7 h-7 rounded-full bg-[#BADFDB] flex items-center justify-center text-[#14171A] shrink-0 font-bold">
                 <Sparkles className="w-4 h-4 text-[#14171A]" />
               </div>
-              <span className="tracking-tight">Chat with Nexa Advisor</span>
+              <span className="tracking-tight">Talk to our counselors</span>
 
               {/* Notification Badge */}
               {showNotificationBadge && (
@@ -208,11 +208,11 @@ export function NexaChatbot() {
                 </div>
                 <div>
                   <h4 className="font-extrabold text-sm text-[#14171A] leading-tight flex items-center gap-1.5">
-                    Nexa Campus AI
+                    Nex Campus Helper
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                   </h4>
                   <span className="text-[10px] text-[#555E68] font-medium block">
-                    Official Admissions & Scholarship Guide
+                    Free Course &amp; Fee Guide
                   </span>
                 </div>
               </div>
@@ -339,13 +339,13 @@ export function NexaChatbot() {
                         Want an immediate 1-on-1 counselor call?
                       </span>
                       <a
-                        href={`https://wa.me/918825216881?text=Hi%20Harsh,%20I%20just%20used%20the%20Nexa%20admissions%20chatbot%20for%20${encodeURIComponent(selectedCourse || "Degree Programs")}.%20Please%20guide%20me.`}
+                        href={`https://wa.me/918825216881?text=Hi%20Nex%20Campus%20Counselors,%20I%20need%20help%20choosing%20${encodeURIComponent(selectedCourse || "a course")}.`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-center gap-1.5 w-full py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs transition-colors shadow-xs"
                       >
                         <Phone className="w-3.5 h-3.5" />
-                        Chat with Harsh on WhatsApp Live
+                        Talk to our counselors
                       </a>
                     </motion.div>
                   )}

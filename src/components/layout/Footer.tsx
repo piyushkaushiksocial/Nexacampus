@@ -1,5 +1,6 @@
-import { GraduationCap, ShieldCheck, Heart } from "lucide-react";
+import { GraduationCap } from "lucide-react";
 import Link from "next/link";
+import { COUNSELOR_CONTACT } from "@/lib/contact";
 
 export function Footer() {
   return (
@@ -10,11 +11,10 @@ export function Footer() {
             <div className="w-8 h-8 rounded-xl bg-[#BADFDB] flex items-center justify-center text-[#14171A] font-bold">
               <GraduationCap className="w-4 h-4 text-[#14171A]" />
             </div>
-            <span className="font-extrabold text-lg text-[#14171A] tracking-tight">Nexa Campus</span>
+            <span className="font-extrabold text-lg text-[#14171A] tracking-tight">Nex Campus</span>
           </div>
           <p className="text-xs leading-relaxed text-[#555E68] mb-6">
-            Higher Education & Accredited University Admissions Authority. 
-            Empowering students with verified campus rankings, syllabus breakdowns, and institutional scholarship quotas.
+            A simple student platform to explore approved courses, compare fees, and talk to friendly counselors for free.
           </p>
           <div className="flex items-center gap-2 text-xs font-bold text-[#14171A] bg-white px-3 py-1.5 rounded-full border border-[#14171A]/10 w-fit shadow-xs">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -23,44 +23,51 @@ export function Footer() {
         </div>
 
         <div>
-          <h4 className="font-bold text-xs uppercase tracking-wider text-[#14171A] mb-4">Popular Programs</h4>
+          <h4 className="font-bold text-xs uppercase tracking-wider text-[#14171A] mb-4">Popular Courses</h4>
           <ul className="space-y-2.5 text-xs">
-            <li><Link href="/colleges/nmims-online-mba" className="hover:text-[#14171A] transition-colors">NMIMS Online MBA</Link></li>
-            <li><Link href="/colleges/amity-online-mca" className="hover:text-[#14171A] transition-colors">Amity Online MCA</Link></li>
-            <li><Link href="/colleges/manipal-online-bba" className="hover:text-[#14171A] transition-colors">Manipal Online BBA</Link></li>
-            <li><Link href="/colleges/jain-online-bca" className="hover:text-[#14171A] transition-colors">Jain Online BCA</Link></li>
-            <li><Link href="/colleges" className="text-[#14171A] font-semibold underline underline-offset-2">View All 18+ Programs →</Link></li>
+            <li><Link href="/colleges/mba-management-tech" className="hover:text-[#14171A] transition-colors">MBA in Management &amp; Tech</Link></li>
+            <li><Link href="/colleges/mca-cloud-ai" className="hover:text-[#14171A] transition-colors">MCA in Cloud &amp; AI</Link></li>
+            <li><Link href="/colleges/bba-business-startups" className="hover:text-[#14171A] transition-colors">BBA in Business &amp; Startups</Link></li>
+            <li><Link href="/colleges/btech-computer-civil" className="hover:text-[#14171A] transition-colors">B.Tech Engineering</Link></li>
+            <li><Link href="/colleges" className="text-[#14171A] font-semibold underline underline-offset-2">See All Courses →</Link></li>
           </ul>
         </div>
 
         <div>
-          <h4 className="font-bold text-xs uppercase tracking-wider text-[#14171A] mb-4">For Institutions</h4>
+          <h4 className="font-bold text-xs uppercase tracking-wider text-[#14171A] mb-4">Explore</h4>
           <ul className="space-y-2.5 text-xs">
-            <li><Link href="/network" className="hover:text-[#14171A] transition-colors">Accredited Campuses</Link></li>
-            <li><span className="hover:text-[#14171A] cursor-pointer transition-colors">Enrollment Audit Portal</span></li>
-            <li><span className="hover:text-[#14171A] cursor-pointer transition-colors">Dean & VC Alliance Deck</span></li>
-            <li><span className="hover:text-[#14171A] cursor-pointer transition-colors">Scholarship Reconciliation</span></li>
+            <li><Link href="/network" className="hover:text-[#14171A] transition-colors">City Campuses</Link></li>
+            <li><Link href="/compare" className="hover:text-[#14171A] transition-colors">Compare Courses</Link></li>
+            <li><Link href="/partners" className="hover:text-[#14171A] transition-colors">For Universities</Link></li>
           </ul>
         </div>
 
         <div>
-          <h4 className="font-bold text-xs uppercase tracking-wider text-[#14171A] mb-4">Verification & Trust</h4>
+          <h4 className="font-bold text-xs uppercase tracking-wider text-[#14171A] mb-4">Student Help</h4>
           <ul className="space-y-2.5 text-xs">
-            <li><span className="hover:text-[#14171A] cursor-pointer transition-colors">Anti-Spam Student Covenant</span></li>
-            <li><span className="hover:text-[#14171A] cursor-pointer transition-colors">Zero-Fee Counseling Policy</span></li>
-            <li><span className="hover:text-[#14171A] cursor-pointer transition-colors">UGC & DEB Compliance Standards</span></li>
-            <li><a href="https://wa.me/918825216881?text=Hi%20Harsh,%20I%20need%20admissions%20guidance" target="_blank" rel="noopener noreferrer" className="hover:text-[#14171A] transition-colors text-emerald-800 font-bold">WhatsApp: +91 88252 16881 (Harsh)</a></li>
-            <li><span className="hover:text-[#14171A] cursor-pointer transition-colors">Support Desk: +91 88252 16881</span></li>
+            <li><span className="text-[#555E68]">100% Free Counseling</span></li>
+            <li><span className="text-[#555E68]">No Spam Calls Promise</span></li>
+            <li><span className="text-[#555E68]">UGC Approved Courses Only</span></li>
+            <li>
+              <a
+                href={COUNSELOR_CONTACT.getWhatsAppUrl("Hi! I want free help choosing a course on Nex Campus.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#14171A] transition-colors text-emerald-800 font-bold underline underline-offset-2"
+              >
+                Talk to our counselors →
+              </a>
+            </li>
           </ul>
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between border-t border-[#14171A]/[0.08] pt-8 text-xs text-[#8A929B]">
-        <p>© 2026 Nexa Campus. All university trademarks belong to respective institutions.</p>
+        <p>© 2026 Nex Campus. Helping students find the right course.</p>
         <div className="flex gap-4 mt-4 md:mt-0 items-center">
-          <span className="px-2.5 py-1 rounded bg-[#BADFDB]/40 text-[#14171A] font-medium text-[11px]">ISO 9001:2015</span>
+          <span className="px-2.5 py-1 rounded bg-[#BADFDB]/40 text-[#14171A] font-medium text-[11px]">Free Guidance</span>
           <span>•</span>
-          <span className="px-2.5 py-1 rounded bg-[#FFA4A4]/40 text-[#14171A] font-medium text-[11px]">UGC-DEB Compliant</span>
+          <span className="px-2.5 py-1 rounded bg-[#FFA4A4]/40 text-[#14171A] font-medium text-[11px]">UGC Approved Info</span>
         </div>
       </div>
     </footer>

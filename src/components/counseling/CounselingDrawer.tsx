@@ -53,9 +53,9 @@ export function CounselingDrawer({ isOpen, onClose, defaultProgramName }: Counse
     });
 
     if (preferredMode === "whatsapp") {
-      const refId = result.leadId || "NEXA-PENDING";
+      const refId = result.leadId || "NEX-PENDING";
       const message = encodeURIComponent(
-        `Hi Harsh (Nexa Campus Admissions Lead - Ref: ${refId}), I need guidance regarding ${targetDegree}. My goal is: ${selectedGoal}. Name: ${fullName || "Student"}`
+        `Hi Nex Campus Counselors (Ref: ${refId}), I need guidance regarding ${targetDegree}. My goal is: ${selectedGoal}. Name: ${fullName || "Student"}`
       );
       window.open(`https://wa.me/918825216881?text=${message}`, "_blank");
     }
@@ -97,8 +97,8 @@ export function CounselingDrawer({ isOpen, onClose, defaultProgramName }: Counse
                     <UserCheck className="w-5 h-5 text-[#14171A]" />
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-[#14171A]">Talk to Harsh (Admissions Lead)</h3>
-                    <p className="text-xs text-[#555E68] font-medium">+91 88252 16881 • 100% Free Guidance</p>
+                    <h3 className="text-base font-bold text-[#14171A]">Talk to our counselors</h3>
+                    <p className="text-xs text-[#555E68] font-medium">100% Free Student Help</p>
                   </div>
                 </div>
 
@@ -119,7 +119,7 @@ export function CounselingDrawer({ isOpen, onClose, defaultProgramName }: Counse
                     </div>
                     <h4 className="text-xl font-bold text-[#14171A]">Request Received!</h4>
                     <p className="text-sm text-[#555E68] leading-relaxed max-w-xs mx-auto font-medium">
-                      Harsh (Senior Academic Advisor) will connect with you on WhatsApp ({phone}) within 15 minutes.
+                      Our counselors will connect with you on WhatsApp ({phone}) within 15 minutes.
                     </p>
                     <button
                       onClick={handleReset}
@@ -270,7 +270,7 @@ export function CounselingDrawer({ isOpen, onClose, defaultProgramName }: Counse
                       {preferredMode === "whatsapp" ? (
                         <>
                           <MessageSquare className="w-4 h-4" />
-                          Chat with Harsh on WhatsApp
+                          Talk to our counselors
                         </>
                       ) : (
                         <>

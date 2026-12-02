@@ -202,7 +202,7 @@ export default function ComparePage() {
               <div className="mb-8">
                 <div className="bg-[#FFA4A4]/40 border border-[#FFA4A4] rounded-xl px-4 py-2.5 mb-2 text-xs font-bold text-[#14171A] uppercase tracking-wider flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-[#14171A]" />
-                  Nexa Editorial Verdict: Who Is Each Program Best For?
+                  Nex Campus Guide: Who Is Each Course Best For?
                 </div>
 
                 <div className="grid grid-cols-12 gap-4 bg-white border border-[#14171A]/10 rounded-2xl p-4 text-xs font-medium">

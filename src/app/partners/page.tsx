@@ -96,7 +96,7 @@ export default function UniversityPartnersPage() {
           </h1>
 
           <p className="text-base sm:text-lg text-[#555E68] max-w-2xl mx-auto font-medium leading-relaxed">
-            Nexa Campus connects accredited Indian universities with pre-screened, career-matched applicants. We eliminate unqualified leads and automate student onboarding from eligibility verification to 0% EMI financing.
+            Nex Campus connects accredited Indian universities with pre-screened students. We eliminate unqualified leads and make admissions simple from eligibility checks to 0% EMI.
           </p>
         </div>
 
@@ -147,7 +147,7 @@ export default function UniversityPartnersPage() {
                       required
                       value={partnerUniName}
                       onChange={(e) => setPartnerUniName(e.target.value)}
-                      placeholder="e.g. Amity University / NMIMS"
+                      placeholder="e.g. Your University or Institute Name"
                       className="w-full bg-[#FCF9EA] border border-[#14171A]/10 rounded-xl px-3.5 py-2.5 text-xs text-[#14171A] font-semibold focus:outline-none focus:ring-2 focus:ring-[#BADFDB]"
                     />
                   </div>
@@ -292,7 +292,7 @@ export default function UniversityPartnersPage() {
               </div>
               <h4 className="text-base font-bold text-[#14171A]">Zero-Commission Fatigue Guarantee</h4>
               <p className="text-xs text-[#555E68] leading-relaxed font-medium">
-                Traditional commercial call centers spam 500 unvetted numbers hoping 1 converts. Nexa Campus only sends applicants whose academic eligibility, documentation, and 0% financing are 100% pre-cleared.
+                Traditional commercial call centers spam 500 unvetted numbers hoping 1 converts. Nex Campus only sends applicants whose academic eligibility, documentation, and 0% financing are 100% pre-cleared.
               </p>
             </div>
 
@@ -304,7 +304,7 @@ export default function UniversityPartnersPage() {
               </div>
               <h4 className="text-sm font-black text-[#14171A]">100% Direct University Fee Settlement</h4>
               <p className="text-xs text-[#555E68] leading-relaxed font-medium">
-                In strict adherence to UGC (Open & Distance Learning and Online Programmes) Regulations 2020, student fees are remitted <strong>directly into the University&apos;s designated bank account</strong>. Nexa acts purely as a pre-screening technology platform, avoiding third-party intermediary or franchising violations.
+                In strict adherence to UGC (Open &amp; Distance Learning and Online Programmes) Regulations 2020, student fees are remitted <strong>directly into the University&apos;s designated bank account</strong>. Nex Campus acts purely as a pre-screening technology platform, avoiding third-party intermediary or franchising violations.
               </p>
             </div>
           </div>

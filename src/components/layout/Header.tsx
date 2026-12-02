@@ -30,9 +30,9 @@ export function Header() {
             </div>
             <div className="leading-tight">
               <span className="font-extrabold text-base tracking-tight text-[#14171A] block">
-                Nexa Campus
+                Nex Campus
               </span>
-              <span className="text-[10px] text-[#555E68] -mt-0.5 block font-mono font-medium">Higher Education Platform</span>
+              <span className="text-[10px] text-[#555E68] -mt-0.5 block font-mono font-medium">Student Guidance Platform</span>
             </div>
           </Link>
           
@@ -86,7 +86,7 @@ export function Header() {
               className="hidden sm:flex items-center gap-1.5 text-xs font-bold text-[#14171A] hover:bg-[#BADFDB] px-3.5 py-2 rounded-xl border border-[#14171A]/10 bg-white shadow-sm transition-all"
             >
               <PhoneCall className="w-3.5 h-3.5 text-[#14171A]" />
-              Talk to Harsh (Counselor)
+              Talk to our counselors
             </button>
 
             <button

@@ -119,13 +119,13 @@ export default function Dashboard() {
             </div>
 
             <a
-              href="https://wa.me/918825216881?text=Hi%20Harsh,%20I%20am%20exploring%20admissions%20on%20Nexa%20Campus%20and%20need%20scholarship%20guidance."
+              href="https://wa.me/918825216881?text=Hi%20Nex%20Campus%20Counselors,%20I%20need%20help%20choosing%20a%20course."
               target="_blank"
               rel="noopener noreferrer"
               className="w-full py-3.5 bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-xs rounded-xl transition-colors flex items-center justify-center gap-2"
             >
               <MessageSquare className="w-4 h-4" />
-              Chat with Harsh on WhatsApp
+              Talk to our counselors
             </a>
           </div>
         </div>

@@ -8,7 +8,7 @@ import { submitLead, validateIndianPhone } from "@/lib/leads";
 export function LeadBanner() {
   const [phone, setPhone] = useState("");
   const [phoneError, setPhoneError] = useState("");
-  const [course, setCourse] = useState("Online MBA");
+  const [course, setCourse] = useState("MBA");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [inlineSuccess, setInlineSuccess] = useState(false);
 
@@ -68,9 +68,9 @@ export function LeadBanner() {
                   onChange={(e) => setCourse(e.target.value)}
                   className="bg-white border border-[#14171A]/10 rounded-xl px-3 py-2.5 text-xs text-[#14171A] font-semibold focus:outline-none"
                 >
-                  <option value="Online MBA">Online MBA</option>
-                  <option value="Online MCA">Online MCA</option>
-                  <option value="Online BBA">Online BBA</option>
+                  <option value="MBA">MBA</option>
+                  <option value="MCA">MCA</option>
+                  <option value="BBA">BBA</option>
                   <option value="B.Tech">B.Tech</option>
                 </select>
 

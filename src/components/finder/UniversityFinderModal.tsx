@@ -168,10 +168,10 @@ export function UniversityFinderModal({ isOpen, onClose, defaultDegree }: Univer
 
                 <div className="space-y-2.5 pt-2">
                   {[
-                    { title: "PG Courses (Master's)", desc: "Online MBA, MCA, M.Com, M.Sc Data Science" },
-                    { title: "UG Courses (Bachelor's)", desc: "Online BBA, BCA, B.Com, B.Tech Engineering" },
-                    { title: "Executive Degrees (1-Year)", desc: "Accelerated Executive MBA for working professionals" },
-                    { title: "Job-Ready Certifications", desc: "AI Engineering, Digital Marketing, FinTech" }
+                    { title: "PG Courses (Master's)", desc: "MBA, MCA, M.Com, M.Sc Data Science" },
+                    { title: "UG Courses (Bachelor's)", desc: "BBA, BCA, B.Com, B.Tech Engineering" },
+                    { title: "Executive Degrees (1-Year)", desc: "Executive MBA for working professionals" },
+                    { title: "Job-Ready Certifications", desc: "AI, Digital Marketing, Finance" }
                   ].map((item) => (
                     <button
                       key={item.title}
@@ -518,13 +518,13 @@ export function UniversityFinderModal({ isOpen, onClose, defaultDegree }: Univer
 
                 <div className="pt-2 flex flex-col sm:flex-row gap-2.5 justify-center">
                   <a
-                    href={`https://wa.me/918825216881?text=Hi%20Harsh,%20I%20used%20the%20Nexa%20College%20Finder%20for%20${encodeURIComponent(selectedProgram)}.%20Please%20guide%20me%20with%20admissions.`}
+                    href={`https://wa.me/918825216881?text=Hi%20Nex%20Campus%20Counselors,%20I%20used%20the%20Course%20Finder%20for%20${encodeURIComponent(selectedProgram)}.%20Please%20guide%20me.`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full sm:w-auto px-6 py-3 bg-[#BADFDB] hover:bg-[#BADFDB]/80 text-[#14171A] font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition-colors shadow-xs"
                   >
                     <Phone className="w-3.5 h-3.5" />
-                    Chat with Harsh on WhatsApp
+                    Talk to our counselors
                   </a>
 
                   <button

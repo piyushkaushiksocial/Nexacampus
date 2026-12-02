@@ -4,12 +4,12 @@ import { motion } from "framer-motion";
 import { Sparkles, CheckCircle2, TrendingUp, ShieldCheck, Flame, Award } from "lucide-react";
 
 const TICKER_ITEMS = [
-  { icon: Flame, text: "LIVE 2026 ADMISSIONS", tag: "Round 2 Open", color: "bg-[#FFA4A4] text-[#14171A]" },
-  { icon: ShieldCheck, text: "UGC-DEB & NAAC A++ CERTIFIED", tag: "38+ Campuses", color: "bg-[#BADFDB] text-[#14171A]" },
-  { icon: TrendingUp, text: "AVERAGE PLACEMENT HIKE +68%", tag: "₹28.5 LPA Peak", color: "bg-[#FCF9EA] text-[#14171A]" },
-  { icon: Award, text: "0% INTEREST NO-COST EMI", tag: "Instant Approval", color: "bg-[#FFA4A4] text-[#14171A]" },
-  { icon: CheckCircle2, text: "CAMPUS & FLEXIBLE DEGREE EQUIVALENCY", tag: "Gazette Entitled", color: "bg-[#BADFDB] text-[#14171A]" },
-  { icon: Sparkles, text: "INSTANT PROSPECTUS & SYLLABUS DESK", tag: "1-Click PDF", color: "bg-[#FCF9EA] text-[#14171A]" },
+  { icon: Flame, text: "2026 ADMISSIONS OPEN", tag: "Apply Now", color: "bg-[#FFA4A4] text-[#14171A]" },
+  { icon: ShieldCheck, text: "100% UGC APPROVED DEGREES", tag: "Verified", color: "bg-[#BADFDB] text-[#14171A]" },
+  { icon: TrendingUp, text: "STRONG JOB PLACEMENT HELP", tag: "Top Companies", color: "bg-[#FCF9EA] text-[#14171A]" },
+  { icon: Award, text: "0% INTEREST MONTHLY EMI", tag: "Easy Fees", color: "bg-[#FFA4A4] text-[#14171A]" },
+  { icon: CheckCircle2, text: "CAMPUS & FLEXIBLE STUDY MODES", tag: "Your Choice", color: "bg-[#BADFDB] text-[#14171A]" },
+  { icon: Sparkles, text: "FREE COUNSELING FROM MENTORS", tag: "IIM & IIT Alumni", color: "bg-[#FCF9EA] text-[#14171A]" },
 ];
 
 export function LiveActivityTicker() {
